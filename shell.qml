@@ -26,6 +26,8 @@ Window {
         SearchBox {
             id: searchBox
 
+            onLaunchRequested: applicationsList.launchFirst()
+
             onSearchChanged: text => {
                 applicationsList.searchText = text
             }

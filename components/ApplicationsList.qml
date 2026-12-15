@@ -10,6 +10,11 @@ ListView {
 
     clip: true
 
+    function launchFirst()
+    {
+        model[0].execute()
+    }
+
     model: DesktopEntries.applications.values
         .filter(el => el.name.toLowerCase().includes(searchText.toLowerCase()))
         .sort((a, b) => a.name.localeCompare(b.name))
