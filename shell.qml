@@ -23,6 +23,10 @@ Window {
         anchors.fill: parent
         spacing: 1
 
+        FavoritesHandler {
+            id: favorites
+        }
+
         SearchBox {
             id: searchBox
 
@@ -31,10 +35,13 @@ Window {
             onSearchChanged: text => {
                 applicationsList.searchText = text
             }
+            
+            onFavoriteApp: applicationsList.favoriteApp()
         }
 
         ApplicationsList {
             id: applicationsList
+            favoritesList: favorites
         }      
     }
 }
