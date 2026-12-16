@@ -10,6 +10,9 @@ TextField
     signal launchRequested()
     signal favoriteApp()
 
+    signal moveSelectorUp()
+    signal moveSelectorDown()
+
     Layout.fillWidth: true
     Layout.alignment: Qt.AlignTop
     Layout.preferredHeight: 32
@@ -27,6 +30,16 @@ TextField
                 break;
             case Qt.Key_Control:
                 favoriteApp()
+                event.accepted = true
+                break;
+
+            case Qt.Key_Up:
+                moveSelectorUp()
+                event.accepted = true
+                break;
+
+            case Qt.Key_Down:
+                moveSelectorDown()
                 event.accepted = true
                 break;
         }

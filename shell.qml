@@ -27,13 +27,16 @@ Window {
         SearchBox {
             id: searchBox
 
-            onLaunchRequested: applicationsList.launchFirst()
+            onLaunchRequested: applicationsList.launchApp()
 
             onSearchChanged: text => {
                 applicationsList.searchText = text
             }
             
             onFavoriteApp: applicationsList.favoriteApp()
+
+            onMoveSelectorUp: applicationsList.moveSelectorUp();
+            onMoveSelectorDown: applicationsList.moveSelectorDown();
         }
 
         ApplicationsList {

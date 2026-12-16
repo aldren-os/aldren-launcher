@@ -12,22 +12,38 @@ ListView {
 
     clip: true
 
-    function launchFirst()
+    function moveSelectorDown()
     {
-        model[0].execute()
-        console.log(`Launching: ${model[0].name} [${model[0].id}]`)
+        if (currentIndex + 1 < model.length) {
+            currentIndex++
+            console.log(`Moved down. New index: ${currentIndex}`)
+        }
+    }
+
+    function moveSelectorUp()
+    {
+        if (currentIndex - 1 >= 0) {
+            currentIndex--
+            console.log(`Moved up. New index: ${currentIndex}`)
+        }
+    }
+
+    function launchApp()
+    {
+        model[currentIndex].execute()
+        console.log(`Launching: ${model[currentIndex].name} [${model[currentIndex].id}]`)
     }
 
     function favoriteApp()
     {
-        if(FavoritesManager.isFavorite(model[0].id))
+        if(FavoritesManager.isFavorite(model[currentIndex].id))
         {
-            FavoritesManager.remove(model[0])
-            console.log(`Unfavoriting: ${model[0].name} [${model[0].id}]`)
+            FavoritesManager.remove(model[currentIndex])
+            console.log(`Unfavoriting: ${model[currentIndex].name} [${model[currentIndex].id}]`)
 
         } else {
-            FavoritesManager.add(model[0])
-            console.log(`Favoriting: ${model[0].name} [${model[0].id}]`)
+            FavoritesManager.add(model[currentIndex])
+            console.log(`Favoriting: ${model[currentIndex].name} [${model[currentIndex].id}]`)
         }
         
         FavoritesManager.save()
@@ -49,7 +65,7 @@ ListView {
     delegate: Rectangle {
         width: ListView.view.width
         height: 40
-        color: "#151515"
+        color: index === currentIndex ? "#4B0082" : "#000000"
 
         RowLayout
         {
