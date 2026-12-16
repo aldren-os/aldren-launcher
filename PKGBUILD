@@ -19,6 +19,6 @@ package() {
         "$pkgdir/usr/share/aldren-launcher/"
 
     # Documentation
-    install -Dm644 "$startdir/README" \
-        "$pkgdir/usr/share/doc/aldren-launcher/README"
+    install -Dm644 "$startdir/README.md" \
+        "$pkgdir/usr/share/doc/aldren-launcher/README.md"
 }
