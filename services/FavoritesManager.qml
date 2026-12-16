@@ -1,3 +1,5 @@
+pragma Singleton
+
 import Quickshell.Io
 import Quickshell
 
@@ -7,6 +9,21 @@ FileView {
     property alias favorites: favoritesList.favorites
 
     path: Quickshell.env("HOME") + "/.config/aldren/launcher.json"
+
+    function add(app) {
+        favorites = [
+            ...favorites,
+            app.id
+        ]
+    }
+
+    function remove(app) {
+        favorites = favorites.filter(el => el !== app.id) 
+    }
+
+    function isFavorite(appId) {
+        return favorites.includes(appId)
+    }
 
     function save() {
         writeAdapter()

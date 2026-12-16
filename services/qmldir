@@ -1,0 +1,2 @@
+module services
+singleton FavoritesManager 1.0 FavoritesManager.qml

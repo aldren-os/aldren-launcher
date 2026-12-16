@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 import "components"
+import "services"
 
 Window {
     id: launcher
@@ -22,11 +23,7 @@ Window {
     {
         anchors.fill: parent
         spacing: 1
-
-        FavoritesHandler {
-            id: favorites
-        }
-
+        
         SearchBox {
             id: searchBox
 
@@ -41,7 +38,6 @@ Window {
 
         ApplicationsList {
             id: applicationsList
-            favoritesList: favorites
         }      
     }
 }
