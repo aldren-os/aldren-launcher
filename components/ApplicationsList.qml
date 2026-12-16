@@ -2,11 +2,10 @@ import Quickshell
 import QtQuick
 import QtQuick.Layouts
 
-import "../components"
+import "../services"
 
 ListView {
     property string searchText: ""
-    property var favoritesList
 
     Layout.fillWidth: true
     Layout.fillHeight: true
@@ -21,30 +20,28 @@ ListView {
 
     function favoriteApp()
     {
-        if(favoritesList.favorites.includes(model[0].id))
+        if(FavoritesManager.isFavorite(model[0].id))
         {
-           favoritesList.favorites = favoritesList.favorites.filter(el => el !== model[0].id) 
+            FavoritesManager.remove(model[0])
             console.log(`Unfavoriting: ${model[0].name} [${model[0].id}]`)
 
         } else {
-            favoritesList.favorites = [
-                ...favoritesList.favorites,
-                model[0].id
-            ]
+            FavoritesManager.add(model[0])
             console.log(`Favoriting: ${model[0].name} [${model[0].id}]`)
         }
         
-        favoritesList.save()
+        FavoritesManager.save()
     }
 
     model: DesktopEntries.applications.values
         .filter(el => el.name.toLowerCase().includes(searchText.toLowerCase()))
+        .slice()
         .sort((a, b) => {
-            let aFav = favoritesList.favorites.includes(a.id)
-            let bFav = favoritesList.favorites.includes(b.id)
+            let aFav = FavoritesManager.isFavorite(a.id)
+            let bFav = FavoritesManager.isFavorite(b.id)
 
             if (aFav !== bFav)
-                return bFav - aFav
+                return Number(bFav) - Number(aFav)
 
             return a.name.localeCompare(b.name)
         })
