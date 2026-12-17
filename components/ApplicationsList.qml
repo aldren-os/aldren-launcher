@@ -24,14 +24,12 @@ ListView {
         }
     }
 
-    Component.onCompleted:
-    {
-        refreshModel()
-    }
+    onSearchTextChanged: refreshModel()
 
-    function moveSelectorDown()
-    {
-        if (currentIndex + 1 < model.length) {
+    Component.onCompleted: refreshModel()
+
+    function moveSelectorDown() {
+        if (currentIndex + 1 < count) {
             currentIndex++
             console.log(`Moved down. New index: ${currentIndex}`)
         }
@@ -41,18 +39,20 @@ ListView {
     {
         if (currentIndex - 1 >= 0) {
             currentIndex--
-            console.log(`Moved up. New index: ${currentIndex}`)
         }
     }
 
-    function launchApp()
-    {
-        model[currentIndex].execute()
-        console.log(`Launching: ${model[currentIndex].name} [${model[currentIndex].id}]`)
+    function launchApp() {
+        const app = model[currentIndex]
+
+        if (!app)
+            return
+
+        app.execute()
+        console.log(`Launching: ${app.name} [${app.id}]`)
     }
 
-    function favoriteApp()
-    {
+    function favoriteApp() {
         const app = model[currentIndex]
 
         if (!app)
@@ -67,19 +67,44 @@ ListView {
         }
     }
 
-    function toggleFavoritesDisplay()
-    {
+    function toggleFavoritesDisplay() {
         console.log(`Toggling Favorites display to ${!FavoritesManager.showFavorites}`)
         FavoritesManager.toggleFavoritesDisplay()
     }
 
     function refreshModel() {
-        model = getApplications()
+        // Preserve selected application
+        const selectedApp = currentIndex >= 0
+            ? model[currentIndex]
+            : null
+
+        const apps = getApplications()
+
+        model = apps
+
+        if (apps.length === 0) {
+            currentIndex = -1
+            return
+        }
+
+        if (selectedApp) {
+            const newIndex = apps.findIndex(
+                app => app.id === selectedApp.id
+            )
+
+            currentIndex = newIndex >= 0
+                ? newIndex
+                : Math.min(currentIndex, apps.length - 1)
+        } else {
+            currentIndex = 0
+        }
     }
 
     function getApplications() {
         return DesktopEntries.applications.values
-            .filter(el => el.name.toLowerCase().includes(searchText.toLowerCase()))
+            .filter(el =>
+                el.name.toLowerCase().includes(searchText.toLowerCase())
+            )
             .slice()
             .sort((a, b) => {
                 if (FavoritesManager.showFavorites) {

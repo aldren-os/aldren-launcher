@@ -1,36 +1,33 @@
 pragma Singleton
 
-import Quickshell.Io
+import QtQml
 import Quickshell
 
-FileView {
-    signal favoritesChanged()
-    signal showFavoritesChanged()
-
-    path: Quickshell.env("HOME") + "/.config/aldren/launcher.json"
+QtObject {
+    readonly property var favorites: ConfigManager.favorites
+    readonly property bool showFavorites: ConfigManager.showFavorites
 
     function add(app) {
-        ConfigManager.favorites = [
-            ...ConfigManager.favorites,
-            app.id
-        ]
+        if (isFavorite(app.id))
+            return
+
+        ConfigManager.favorites = [...ConfigManager.favorites, app.id]
         ConfigManager.save()
-        favoritesChanged()
     }
 
     function remove(app) {
-        ConfigManager.favorites = ConfigManager.favorites.filter(el => el !== app.id)
+        ConfigManager.favorites =
+            ConfigManager.favorites.filter(id => id !== app.id)
+
         ConfigManager.save()
-        favoritesChanged()
     }
 
     function isFavorite(appId) {
-        return ConfigManager.favorites.includes(appId)
+        return favorites.includes(appId)
     }
 
-    function toggleFavoritesDisplay()
-    {
+    function toggleFavoritesDisplay() {
         ConfigManager.showFavorites = !ConfigManager.showFavorites
-        showFavoritesChanged()
+        ConfigManager.save()
     }
 }

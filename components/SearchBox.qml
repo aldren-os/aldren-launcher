@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import "../services"
+
 TextField
 {
     id: searchbox
@@ -19,23 +21,28 @@ TextField
     Layout.preferredHeight: 32
 
     focus: true
+    Keys.enabled: true
 
     onTextChanged: searchChanged(text)
 
     Keys.onPressed: event => {
+        console.log("Key:", event.key, "Modifiers:", event.modifiers)
+
+        if (event.key === Qt.Key_F && event.modifiers === Qt.ControlModifier) {
+            favoriteApp()
+            event.accepted = true
+            return
+        }
+        else if (event.key === Qt.Key_F && event.modifiers === Qt.AltModifier) {
+            FavoritesManager.toggleFavoritesDisplay()
+            event.accepted = true
+            return
+        }
+
         switch (event.key) 
         {
             case Qt.Key_Return:
                 launchRequested()
-                event.accepted = true
-                break;
-            case Qt.Key_Control:
-                favoriteApp()
-                event.accepted = true
-                break;
-
-            case Qt.Key_Alt:
-                toggleFavoritesDisplay()
                 event.accepted = true
                 break;
 
