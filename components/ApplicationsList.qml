@@ -12,6 +12,23 @@ ListView {
 
     clip: true
 
+    Connections {
+        target: FavoritesManager
+
+        function onFavoritesChanged() {
+            refreshModel()
+        }
+
+        function onShowFavoritesChanged() {
+            refreshModel()
+        }
+    }
+
+    Component.onCompleted:
+    {
+        refreshModel()
+    }
+
     function moveSelectorDown()
     {
         if (currentIndex + 1 < model.length) {
@@ -36,36 +53,54 @@ ListView {
 
     function favoriteApp()
     {
-        if(FavoritesManager.isFavorite(model[currentIndex].id))
-        {
-            FavoritesManager.remove(model[currentIndex])
-            console.log(`Unfavoriting: ${model[currentIndex].name} [${model[currentIndex].id}]`)
+        const app = model[currentIndex]
 
+        if (!app)
+            return
+
+        if (FavoritesManager.isFavorite(app.id)) {
+            FavoritesManager.remove(app)
+            console.log(`Unfavoriting: ${app.name} [${app.id}]`)
         } else {
-            FavoritesManager.add(model[currentIndex])
-            console.log(`Favoriting: ${model[currentIndex].name} [${model[currentIndex].id}]`)
+            FavoritesManager.add(app)
+            console.log(`Favoriting: ${app.name} [${app.id}]`)
         }
+}
+
         
-        FavoritesManager.save()
+    function refreshModel() {
+        model = getApplications()
     }
 
-    model: DesktopEntries.applications.values
-        .filter(el => el.name.toLowerCase().includes(searchText.toLowerCase()))
-        .slice()
-        .sort((a, b) => {
-            let aFav = FavoritesManager.isFavorite(a.id)
-            let bFav = FavoritesManager.isFavorite(b.id)
+    function getApplications() {
+        return DesktopEntries.applications.values
+            .filter(el => el.name.toLowerCase().includes(searchText.toLowerCase()))
+            .slice()
+            .sort((a, b) => {
+                if (FavoritesManager.showFavorites) {
+                    const aFav = FavoritesManager.isFavorite(a.id)
+                    const bFav = FavoritesManager.isFavorite(b.id)
 
             if (aFav !== bFav)
                 return Number(bFav) - Number(aFav)
+                }
 
             return a.name.localeCompare(b.name)
         })
+    }
 
     delegate: Rectangle {
         width: ListView.view.width
         height: 40
-        color: index === currentIndex ? "#4B0082" : "#000000"
+        color: {
+            if (index === currentIndex) {
+                "#4B0082"
+            } else if (FavoritesManager.isFavorite(modelData.id)) {
+                "#6a00b6"
+            } else {
+                "#000000"
+            }
+        }
 
         RowLayout
         {

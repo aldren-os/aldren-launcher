@@ -4,46 +4,26 @@ import Quickshell.Io
 import Quickshell
 
 FileView {
-    id: favoritesFile
-
-    property alias favorites: favoritesList.favorites
+    signal favoritesChanged()
 
     path: Quickshell.env("HOME") + "/.config/aldren/launcher.json"
 
     function add(app) {
-        favorites = [
-            ...favorites,
+        ConfigManager.favorites = [
+            ...ConfigManager.favorites,
             app.id
         ]
+        ConfigManager.save()
+        favoritesChanged()
     }
 
     function remove(app) {
-        favorites = favorites.filter(el => el !== app.id) 
+        ConfigManager.favorites = ConfigManager.favorites.filter(el => el !== app.id)
+        ConfigManager.save()
+        favoritesChanged()
     }
 
     function isFavorite(appId) {
-        return favorites.includes(appId)
-    }
-
-    function save() {
-        writeAdapter()
-    }
-
-    JsonAdapter {
-        property list<string> favorites: [
-        ]
-
-        property bool showFavorites: true
-
-        id: favoritesList
-    }
-
-    onAdapterUpdated: writeAdapter()
-
-    onLoadFailed: error => {
-        if (error === FileViewError.FileNotFound) {
-            console.log("Favorites File not found. Creating file.")
-            writeAdapter()
-        }
+        return ConfigManager.favorites.includes(appId)
     }
 }
