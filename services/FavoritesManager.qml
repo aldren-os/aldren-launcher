@@ -5,6 +5,7 @@ import Quickshell
 
 FileView {
     signal favoritesChanged()
+    signal showFavoritesChanged()
 
     path: Quickshell.env("HOME") + "/.config/aldren/launcher.json"
 
@@ -25,5 +26,11 @@ FileView {
 
     function isFavorite(appId) {
         return ConfigManager.favorites.includes(appId)
+    }
+
+    function toggleFavoritesDisplay()
+    {
+        ConfigManager.showFavorites = !ConfigManager.showFavorites
+        showFavoritesChanged()
     }
 }

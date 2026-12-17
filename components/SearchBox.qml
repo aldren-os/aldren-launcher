@@ -9,6 +9,7 @@ TextField
     signal searchChanged(string text)
     signal launchRequested()
     signal favoriteApp()
+    signal toggleFavoritesDisplay()
 
     signal moveSelectorUp()
     signal moveSelectorDown()
@@ -30,6 +31,11 @@ TextField
                 break;
             case Qt.Key_Control:
                 favoriteApp()
+                event.accepted = true
+                break;
+
+            case Qt.Key_Alt:
+                toggleFavoritesDisplay()
                 event.accepted = true
                 break;
 

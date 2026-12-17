@@ -65,9 +65,14 @@ ListView {
             FavoritesManager.add(app)
             console.log(`Favoriting: ${app.name} [${app.id}]`)
         }
-}
+    }
 
-        
+    function toggleFavoritesDisplay()
+    {
+        console.log(`Toggling Favorites display to ${!FavoritesManager.showFavorites}`)
+        FavoritesManager.toggleFavoritesDisplay()
+    }
+
     function refreshModel() {
         model = getApplications()
     }
@@ -81,12 +86,12 @@ ListView {
                     const aFav = FavoritesManager.isFavorite(a.id)
                     const bFav = FavoritesManager.isFavorite(b.id)
 
-            if (aFav !== bFav)
-                return Number(bFav) - Number(aFav)
+                    if (aFav !== bFav)
+                        return Number(bFav) - Number(aFav)
                 }
 
-            return a.name.localeCompare(b.name)
-        })
+                return a.name.localeCompare(b.name)
+            })
     }
 
     delegate: Rectangle {

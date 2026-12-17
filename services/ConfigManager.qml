@@ -5,6 +5,7 @@ import Quickshell
 
 FileView {
     property alias favorites: configFile.favorites
+    property alias showFavorites: configFile.showFavorites
 
     path: Quickshell.env("HOME") + "/.config/aldren/launcher.json"
 
